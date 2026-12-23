@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تنضيف ملف بيانات — مثال شغال</title>
+<style>
+:root{--ink:#12181f;--muted:#5b6b7c;--line:#e3e8ee;--bg:#f7f9fb;--acc:#0b6b53}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{color:var(--muted);font-size:13px}
+h2{font-size:19px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc)}
+.muted{color:var(--muted)}
+.chip{display:inline-block;background:#eef4f2;color:#0b5a46;border:1px solid #cfe2db;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;direction:ltr}
+ul.dl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+ul.dl li a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--acc);text-decoration:none;background:var(--bg)}
+.note{border-right:4px solid var(--acc);background:#f2f8f6;padding:12px 14px;border-radius:8px;color:#20463c}
+footer{color:var(--muted);font-size:13px;margin-top:26px}
+</style></head><body><div class="wrap">
+<h1>تنضيف ملف بيانات — مثال شغال</h1>
+<p class="sub">ملف طلبات وعملاء ومنتجات فيه مشاكل حقيقية، اتنضف بخطوات مكتوبة، وكل تعديل له سبب مسجل. الأرقام تحت كلها مخرجة من الملف نفسه، مش مكتوبة بالإيد.</p>
+
+<div class="card"><div class="grid">
+<div class="kpi"><b>123</b><span>صف دخل</span></div>
+<div class="kpi"><b>120</b><span>صف طلع</span></div>
+<div class="kpi"><b>3</b><span>صف اتشال (مكرر أو متعارض)</span></div>
+<div class="kpi"><b>11</b><span>خطوة تنضيف مسجلة</span></div>
+<div class="kpi"><b>146</b><span>صف اتلمس عبر الخطوات (مش فريد)</span></div>
+<div class="kpi"><b>13</b><span>تاريخ ملتبس محتاج تأكيد</span></div>
+</div></div>
+
+<div class="card"><h2>سجل التغييرات</h2>
+<table><thead><tr><th>#</th><th>الجدول</th><th>صفوف</th><th>اللي اتعمل</th><th>ليه</th></tr></thead><tbody><tr><td>1</td><td>customers</td><td class='n'>1</td><td>شيل المسافات الزايدة من الأسماء</td><td class='muted'>المسافات الزايدة بتخلي نفس العميل يطلع باسمين</td></tr><tr><td>2</td><td>orders</td><td class='n'>2</td><td>شيل المسافات الزايدة من الملاحظات</td><td class='muted'>النص بيتقارن وهو فيه مسافات فالتكرار مبيظهرش</td></tr><tr><td>3</td><td>orders</td><td class='n'>2</td><td>شيل الصفوف المكررة بالكامل</td><td class='muted'>الصف المكرر بيكرر الإيراد ويخلي عدد الطلبات غلط</td></tr><tr><td>4</td><td>orders</td><td class='n'>1</td><td>صف بنفس رقم الطلب ببيانات مختلفة اتشال واتسجل</td><td class='muted'>رقم الطلب لازم يبقى فريد، والصفين مختلفين فمش نختار واحد من غير قرار من صاحب البيانات</td></tr><tr><td>5</td><td>orders</td><td class='n'>3</td><td>طلبات مربوطة بعميل مش موجود اتعلّمت orphans</td><td class='muted'>الطلب اللي مالوش عميل مينفعش يتحسب في تقرير العملاء، فبيتعزل مش بيتشال</td></tr><tr><td>6</td><td>orders</td><td class='n'>115</td><td>تواريخ بأكتر من صيغة اتقرت واتوحّدت على YYYY-MM-DD</td><td class='muted'>أكتر من صيغة في نفس العمود معناها الترتيب والفلترة بيغلطوا</td></tr><tr><td>7</td><td>orders</td><td class='n'>13</td><td>تواريخ يوم/شهر اتقرت كيوم/شهر واتعلّمت كملتبسة</td><td class='muted'>5/3 ممكن يكون 5 مارس أو 3 مايو، فالقرار محتاج تأكيد من صاحب البيانات</td></tr><tr><td>8</td><td>orders</td><td class='n'>5</td><td>تواريخ مستحيلة أو فاضية اتفرغت واتسجلت</td><td class='muted'>تاريخ 13 شهر أو خانة فاضية مش بيانات صالحة، والسكوت عنها بيفسد أي تقرير زمني</td></tr><tr><td>9</td><td>orders</td><td class='n'>2</td><td>كميات سالبة أو صفر اتعلّمت</td><td class='muted'>الكمية السالبة معناها مرتجع أو خطأ إدخال، ومينفعش تتحسب كبيع</td></tr><tr><td>10</td><td>orders</td><td class='n'>2</td><td>أسعار شاذة (أكبر من 5 أضعاف الوسيط) اتعلّمت</td><td class='muted'>السعر الشاذ بيسحب المتوسط ويخلي التقارير كاذبة</td></tr><tr><td>11</td><td>orders</td><td class='n'>0</td><td>منتجات مش موجودة في جدول المنتجات</td><td class='muted'>ربط الطلبات بالمنتجات لازم يتأكد قبل أي تحليل</td></tr></tbody></table>
+</div>
+
+<div class="card"><h2>التواريخ الملتبسة</h2>
+<p class="muted">التاريخ زي <span dir="ltr">05/03/2026</span> ينفع 5 مارس أو 3 مايو. الملف بيقراه يوم/شهر، وبيسجله هنا لحد ما صاحب البيانات يأكد. أول 8 من 13:</p>
+<table><thead><tr><th>رقم الطلب</th><th>المكتوب</th><th>اللي اتقرا</th></tr></thead><tbody><tr><td>1005</td><td dir='ltr'>06/03/2026</td><td dir='ltr'>2026-03-06</td></tr><tr><td>1007</td><td dir='ltr'>08/03/2026</td><td dir='ltr'>2026-03-08</td></tr><tr><td>1009</td><td dir='ltr'>10/03/2026</td><td dir='ltr'>2026-03-10</td></tr><tr><td>1011</td><td dir='ltr'>12/03/2026</td><td dir='ltr'>2026-03-12</td></tr><tr><td>1029</td><td dir='ltr'>02/03/2026</td><td dir='ltr'>2026-03-02</td></tr><tr><td>1039</td><td dir='ltr'>12/03/2026</td><td dir='ltr'>2026-03-12</td></tr><tr><td>1056</td><td dir='ltr'>01/03/2026</td><td dir='ltr'>2026-03-01</td></tr><tr><td>1061</td><td dir='ltr'>06/03/2026</td><td dir='ltr'>2026-03-06</td></tr></tbody></table>
+</div>
+
+<div class="card"><h2>تواريخ مستحيلة اتفرغت</h2>
+<table><thead><tr><th>رقم الطلب</th><th>المكتوب</th></tr></thead><tbody><tr><td>1012</td><td dir='ltr'>2026-13-45</td></tr><tr><td>1031</td><td dir='ltr'>2026-13-45</td></tr><tr><td>1077</td><td dir='ltr'>2026-13-45</td></tr></tbody></table>
+<p class="muted">وفيه 2 صف تاريخه فاضي أصلاً، اتسجل وماتلمسش.</p>
+</div>
+
+<div class="card"><h2>صفوف معزولة، مش محسوبة</h2>
+<p>طلبات مربوطة بعميل مش موجود: <span class='chip'>1005</span><span class='chip'>1044</span><span class='chip'>1091</span></p>
+<p>كميات سالبة أو صفر: <span class='chip'>1017</span><span class='chip'>1063</span></p>
+<p>أسعار شاذة (أكبر من 5 أضعاف الوسيط): <span class='chip'>1009</span><span class='chip'>1058</span></p>
+<p class="note">الصفوف دي بتتعزل مش بتتشال: قرار إنها تتشال أو تتصلح قرار صاحب البيانات، والملف بيسجلهالك بدل ما يخفيها.</p>
+</div>
+
+<div class="card"><h2>الملفات</h2>
+<ul class="dl">
+<li><a href="data/orders_raw.csv">الطلبات قبل التنضيف</a></li>
+<li><a href="data/orders_clean.csv">الطلبات بعد التنضيف</a></li>
+<li><a href="data/change_log.csv">سجل التغييرات CSV</a></li>
+<li><a href="data/ambiguous_dates.csv">التواريخ الملتبسة</a></li>
+<li><a href="data/orphan_orders.csv">الطلبات المعزولة</a></li>
+<li><a href="data/customers_raw.csv">العملاء قبل التنضيف</a></li>
+</ul>
+</div>
+
+<footer>ديمو من the5vs. البيانات مولدة للعرض، ومفيش أي بيانات عميل حقيقي فيها. التنضيف اتنفذ على الملف ده فعلاً والسجل مخرج من التشغيل نفسه.</footer>
+</div></body></html>
