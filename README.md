@@ -1,5 +1,7 @@
 # A messy orders file, cleaned
 
+[![checks](https://github.com/mohamed-oda245/cleaning-demo/actions/workflows/checks.yml/badge.svg)](https://github.com/mohamed-oda245/cleaning-demo/actions/workflows/checks.yml)
+
 One page, in Egyptian Arabic, that takes a deliberately broken orders file and shows the same file after cleaning. Every intermediate file is committed, so the before and after can be checked rather than taken on trust.
 
 ## What it does
@@ -20,7 +22,7 @@ All of the data. The customers, orders and dates were written for this demo. No 
 
 - A demo, not a product and not delivered work for anyone.
 - There is no cleaning script here. The output files were produced once and committed, so this shows the result of a cleaning pass, not a tool that repeats it.
-- No tests. The committed files are the evidence.
+- No cleaning script means nothing here can be re-run. What is checked instead is that the files agree with each other: `tests/test_cleaning.py` (23 checks) recomputes the counts in `change_log.csv` from the data, checks the orphan and ambiguous lists against the raw file, and runs on every push in GitHub Actions.
 - It does not accept a file you upload. It shows this one file only.
 
 Live page: https://mohamed-oda245.github.io/cleaning-demo/
